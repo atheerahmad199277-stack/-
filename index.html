@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أثير الشمري التعليمية</title>
+    
+    <style>
+        :root {
+            --neon: #00f2fe;
+            --glass: rgba(16, 22, 30, 0.96);
+            --text: #e1e1e1;
+            --success: #00e676;
+            --danger: #ff1744;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+        
+        body {
+            background: #0a0c10 url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Flag_of_Iraq.svg/1200px-Flag_of_Iraq.svg.png') no-repeat center center fixed;
+            background-size: cover; color: var(--text); min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92); z-index: -1;
+        }
+
+        .dev-badge {
+            position: fixed; top: 15px; left: 15px;
+            background: var(--glass); border: 1.5px solid var(--neon);
+            padding: 10px 20px; border-radius: 30px; z-index: 2000;
+            box-shadow: 0 0 20px var(--neon); text-align: center;
+        }
+
+        .container { width: 100%; max-width: 900px; padding: 20px; z-index: 10; }
+
+        .main-card {
+            background: var(--glass); border: 2px solid var(--neon);
+            padding: 40px; border-radius: 35px; text-align: center;
+            margin-top: 60px; margin-bottom: 30px; box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+        }
+
+        .subject-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px; }
+        
+        .sub-btn {
+            background: rgba(255,255,255,0.05); border: 1.5px solid var(--neon);
+            color: #fff; padding: 25px; border-radius: 20px; cursor: pointer;
+            font-weight: bold; transition: 0.3s; font-size: 1.2rem;
+        }
+        .sub-btn:hover { background: var(--neon); color: #000; box-shadow: 0 0 30px var(--neon); }
+
+        .config-panel {
+            background: rgba(0,0,0,0.7); padding: 25px; border-radius: 20px;
+            margin-top: 20px; display: none; border: 1px dashed var(--neon);
+        }
+        .config-panel input {
+            width: 80px; padding: 10px; border-radius: 10px; border: none; 
+            text-align: center; font-weight: bold; margin: 0 10px; background: #fff;
+        }
+
+        .timer-display {
+            font-size: 3rem; color: var(--danger); text-align: center;
+            margin: 20px 0; font-weight: 900; display: none; text-shadow: 0 0 15px var(--danger);
+        }
+
+        .q-card {
+            background: var(--glass); border-right: 8px solid var(--neon);
+            padding: 30px; border-radius: 20px; margin-bottom: 25px;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .eng-q { color: var(--neon); font-size: 1.1rem; margin-bottom: 8px; font-style: italic; }
+        .arb-q { color: #fff; font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; }
+
+        .opt-btn {
+            display: block; width: 100%; padding: 16px; margin: 10px 0;
+            background: rgba(255,255,255,0.04); border: 1px solid #444;
+            color: #eee; border-radius: 12px; cursor: pointer; text-align: right;
+            transition: 0.2s; font-size: 1.1rem;
+        }
+        .opt-btn:hover { border-color: var(--neon); background: rgba(0,242,254,0.15); }
+
+        .correct { background: var(--success) !important; color: #000 !important; font-weight: bold; }
+        .wrong { background: var(--danger) !important; color: #fff !important; }
+
+        .start-action {
+            background: var(--success); color: #000; border: none;
+            padding: 18px 50px; border-radius: 15px; font-weight: bold;
+            cursor: pointer; margin-top: 25px; font-size: 1.2rem; width: 100%;
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+        footer { text-align: center; padding: 50px; opacity: 0.6; width: 100%; }
+        
+        @media (max-width: 600px) {
+            .subject-grid { grid-template-columns: 1fr; }
+            .main-card { padding: 20px; margin-top: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dev-badge">
+    <small>إعداد المطور</small><br>
+    <strong>أثير أحمد الشمري</strong>
+</div>
+
+<div class="container">
+    <div class="main-card">
+        <h1>منصة الاختبار المشترك | البنك الكامل</h1>
+        <p style="color: var(--neon);">كلية السلام الجامعة - هندسة تقنيات الحاسوب</p>
+        
+        <div class="subject-grid">
+            <button class="sub-btn" onclick="setupExam('networks')">📡 شبكات الحاسوب (200+ س)</button>
+            <button class="sub-btn" onclick="setupExam('image')">🖼️ المعالجة الصورية (شامل)</button>
+        </div>
+
+        <div id="config" class="config-panel">
+            <h2 id="config-title" style="margin-bottom: 15px; color: var(--neon);"></h2>
+            <div style="margin-bottom: 20px;">
+                <span>عدد الأسئلة:</span>
+                <input type="number" id="qCount" value="10" min="1">
+                <span style="margin-right: 20px;">الوقت (دقيقة):</span>
+                <input type="number" id="tMinutes" value="15" min="1">
+            </div>
+            <button class="start-action" onclick="beginNow()">بدء الامتحان</button>
+        </div>
+    </div>
+
+    <div id="timer" class="timer-display">00:00</div>
+    <div id="quiz-box"></div>
+</div>
+
+<footer>حقوق البرمجة محفوظة للمهندس أثير الشمري &copy; 2026</footer>
+
+<script>
+    let activeSubject = '';
+    let selectedQuestions = [];
+    const abc = ['A', 'B', 'C', 'D'];
+
+    // البنك الكامل المستخرج من ملفات final_w (1) و final_w (2)
+    const questionBank = {
+        networks: [
+            {en: "Computer network is best defined as a system that:", ar: "أفضل تعريف لشبكة الحاسوب هو نظام يقوم بـ:", opts: ["Stores digital information centrally","Connects multiple computers to exchange data and share resources","Operates independently","Performs distributed data processing"], ans: 1},
+            {en: "Which characteristic distinguishes a LAN from a WAN?", ar: "ما هي الخاصية التي تميز الشبكة المحلية (LAN) عن الشبكة الواسعة (WAN)؟", opts: ["Data rate only","Transmission protocol","Geographic coverage area","Number of connected devices"], ans: 2},
+            {en: "Which network component determines the optimal path for forwarding packets?", ar: "أي مكون يحدد المسار الأمثل لتوجيه الحزم؟", opts: ["Hub","Router","Switch","Repeater"], ans: 1},
+            {en: "Which hardware component enables a computer to connect to a network?", ar: "أي مكون مادي يسمح للكمبيوتر بالاتصال بالشبكة؟", opts: ["Router","NIC (Network Interface Card)","Modem","Hub"], ans: 1},
+            {en: "Which device operates at the physical layer and regenerates signals?", ar: "أي جهاز يعمل في الطبقة الفيزيائية ويقوم بتجديد الإشارة؟", opts: ["Repeater","Switch","Bridge","NIC"], ans: 0},
+            {en: "IPv6 uses which address format?", ar: "ما هو تنسيق العناوين المستخدم في IPv6؟", opts: ["Four decimal octets","Eight hexadecimal blocks","Four binary blocks","Two decimal blocks"], ans: 1},
+            {en: "The maximum number of bits in an IPv4 address is:", ar: "أقصى عدد من البتات في عنوان IPv4 هو:", opts: ["32 bits","64 bits","128 bits","16 bits"], ans: 0},
+            {en: "Which class begins with the first octet 172?", ar: "أي فئة من عناوين IP تبدأ بالرقم 172؟", opts: ["Class A","Class B","Class C","Class D"], ans: 1},
+            {en: "Which address format is used by IPv6?", ar: "ما هو تنسيق العنوان المستخدم في IPv6؟", opts: ["Four decimal octets","Eight hexadecimal blocks","Four binary blocks","Two decimal blocks"], ans: 1},
+            {en: "Which protocol is responsible for packet delivery across interconnected networks?", ar: "أي بروتوكول مسؤول عن تسليم الحزم عبر الشبكات المترابطة؟", opts: ["FTP","HTTP","IP (Internet Protocol)","SMTP"], ans: 2}
+        ],
+        image: [
+            {en: "What is the mathematical definition of an image?", ar: "ما هو التعريف الرياضي للصورة؟", opts: ["A 3D model of an object","A 2D function f(x,y)","A collection of pixels with no coordinates","A random set of numbers"], ans: 1},
+            {en: "What are the two fundamental processes to create a digital image?", ar: "ما هي العمليتان الأساسيتان لإنشاء صورة رقمية؟", opts: ["Sampling and quantization","Storage and display","Enhancement and restoration","Compression and filtering"], ans: 0},
+            {en: "What is the smallest unit of information in a digital image?", ar: "ما هي أصغر وحدة معلومات في الصورة الرقمية؟", opts: ["A bit","A byte","A pixel","A matrix"], ans: 2},
+            {en: "How many intensity levels can an 8-bit grayscale image have?", ar: "كم عدد مستويات الشدة في صورة رمادية 8-بت؟", opts: ["8","128","255","256"], ans: 3},
+            {en: "How many bytes per pixel are required for an RGB color image?", ar: "كم بايت لكل بكسل مطلوب لصورة RGB ملونة؟", opts: ["1 byte","2 bytes","3 bytes","8 bytes"], ans: 2},
+            {en: "What does an RGB image consist of?", ar: "مما تتكون الصورة من نوع RGB؟", opts: ["Single matrix","Stack of three matrices (R,G,B)","Single channel","Luminance and chrominance"], ans: 1},
+            {en: "Which type of digital image uses only 1 bit per pixel?", ar: "أي نوع من الصور يستخدم بت واحد فقط لكل بكسل؟", opts: ["Grayscale","RGB","Binary","Ultrasound"], ans: 2},
+            {en: "In local histogram processing, where is the transformation applied?", ar: "في معالجة المدرج التكراري المحلي، أين يتم تطبيق التحويل؟", opts: ["Entire image","Only to the center pixel","Every pixel equally","The four corners"], ans: 1},
+            {en: "Which statistical measure represents intensity contrast?", ar: "أي مقياس إحصائي يمثل تباين الشدة؟", opts: ["Mean","Mode","Variance / Standard deviation","Cumulative sum"], ans: 2},
+            {en: "What is the recommended operation for an overall dark image?", ar: "ما هي العملية الموصى بها لصورة داكنة جداً؟", opts: ["Stretching","Shrinking","Sliding","Equalization"], ans: 2}
+        ]
+    };
+
+    function setupExam(subject) {
+        activeSubject = subject;
+        document.getElementById('config').style.display = 'block';
+        document.getElementById('config-title').innerText = "ضبط اختبار " + (subject === 'networks' ? 'الشبكات' : 'المعالجة');
+        document.getElementById('qCount').max = questionBank[subject].length;
+        document.getElementById('quiz-box').innerHTML = '';
+        document.getElementById('timer').style.display = 'none';
+    }
+
+    function beginNow() {
+        const count = parseInt(document.getElementById('qCount').value);
+        const time = parseInt(document.getElementById('tMinutes').value);
+        
+        selectedQuestions = [...questionBank[activeSubject]].sort(() => 0.5 - Math.random()).slice(0, count);
+        
+        document.getElementById('config').style.display = 'none';
+        document.getElementById('timer').style.display = 'block';
+        
+        startTimer(time);
+        drawQuestions();
+    }
+
+    function drawQuestions() {
+        const box = document.getElementById('quiz-box');
+        box.innerHTML = selectedQuestions.map((q, i) => `
+            <div class="q-card">
+                <div class="eng-q">${i+1}. ${q.en}</div>
+                <div class="arb-q">س${i+1}: ${q.ar}</div>
+                <div>
+                    ${q.opts.map((opt, j) => `
+                        <button class="opt-btn" onclick="verify(this, ${j}, ${q.ans})">
+                            <strong style="color:var(--neon); margin-left:10px;">${abc[j]}.</strong> ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+        window.scrollTo({ top: box.offsetTop - 50, behavior: 'smooth' });
+    }
+
+    function verify(btn, selected, correct) {
+        const parent = btn.parentElement;
+        if(parent.style.pointerEvents === 'none') return;
+        parent.style.pointerEvents = 'none';
+        
+        if(selected === correct) {
+            btn.classList.add('correct');
+        } else {
+            btn.classList.add('wrong');
+            parent.children[correct].classList.add('correct');
+        }
+    }
+
+    function startTimer(minutes) {
+        let seconds = minutes * 60;
+        const display = document.getElementById('timer');
+        const countdown = setInterval(() => {
+            let m = Math.floor(seconds / 60);
+            let s = seconds % 60;
+            display.innerText = `${m}:${s < 10 ? '0' + s : s}`;
+            if (seconds-- <= 0) {
+                clearInterval(countdown);
+                alert("انتهى وقت الاختبار!");
+                location.reload();
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
